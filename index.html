@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trackzy • Fitness Tracker + AI Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- QR library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <div class="brand-title">Trackzy</div>
+        <div class="brand-sub">Fitness Tracking • Hydration • AI Coach</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <span id="demoBadge" class="badge badge-warn" style="display:none;">DEMO MODE</span>
+      <span id="statusPill" class="pill pill-off">Not logged in</span>
+      <button id="logoutBtn" class="btn btn-ghost" disabled>Logout</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-left">
+        <h1>Track workouts, hydration, and get AI coaching.</h1>
+        <p>Follow the steps: <strong>Register → Login → Use modules</strong>.</p>
+      </div>
+    </section>
+
+    <section class="tabs card">
+      <div class="tabbar">
+        <button class="tab active" data-tab="auth">Auth</button>
+        <button class="tab" data-tab="workout">Workout</button>
+        <button class="tab" data-tab="hydration">Hydration</button>
+        <button class="tab" data-tab="coach">AI Coach</button>
+        <button class="tab" data-tab="about">About</button>
+      </div>
+
+      <div class="tabpanel active" id="tab-auth">
+        <div class="grid-2" id="auth">
+          <div class="panel card-inner">
+            <h2>Create Account</h2>
+
+            <label class="field"><span>Name</span><input id="regName" type="text" /></label>
+            <label class="field"><span>Email</span><input id="regEmail" type="email" /></label>
+            <label class="field"><span>Password</span><input id="regPassword" type="password" /></label>
+
+            <button id="registerBtn" class="btn btn-primary full">Register</button>
+            <div id="registerOut" class="feedback"></div>
+          </div>
+
+          <div class="panel card-inner">
+            <h2>Login</h2>
+
+            <label class="field"><span>Email</span><input id="loginEmail" type="email" /></label>
+            <label class="field"><span>Password</span><input id="loginPassword" type="password" /></label>
+
+            <button id="loginBtn" class="btn btn-primary full">Login</button>
+            <div id="loginOut" class="feedback"></div>
+
+            <div class="hint">Tip: After login, status becomes <strong>Logged in</strong>.</div>
+          </div>
+        </div>
+
+        <div class="panel card-inner" style="margin-top:20px;">
+          <h2>Your Trackzy QR Code</h2>
+          <p class="muted">Login to generate your QR code.</p>
+          <div id="qrBox" style="margin-top:20px;"></div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="tab-workout">
+        <div class="grid-2">
+          <div class="panel card-inner">
+            <h2>Workout Logging</h2>
+
+            <label class="field"><span>Type</span>
+              <select id="workoutType">
+                <option>Cardio</option><option>Strength</option><option>Yoga</option><option>Custom</option>
+              </select>
+            </label>
+
+            <div class="row">
+              <label class="field"><span>Duration (mins)</span><input id="workoutDuration" type="number" value="30"/></label>
+              <label class="field"><span>Calories</span><input id="workoutCalories" type="number" value="250"/></label>
+            </div>
+
+            <label class="field"><span>Avg Heart Rate</span><input id="workoutHeartRate" type="number" value="140"/></label>
+
+            <button id="addWorkoutBtn" class="btn btn-primary full">Add Workout</button>
+            <div id="workoutOut" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="tab-hydration">
+        <div class="grid-2">
+          <div class="panel card-inner">
+            <h2>Hydration Tracking</h2>
+            <label class="field"><span>Amount (ml)</span><input id="hydrationAmount" type="number" value="500"/></label>
+            <button id="addHydrationBtn" class="btn btn-primary full">Add Hydration</button>
+            <div id="hydrationOut" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="tab-coach">
+        <div class="grid-2">
+          <div class="panel card-inner">
+            <h2>AI Coach</h2>
+            <div id="chatBox" class="chat"></div>
+
+            <div class="chatbar">
+              <input id="coachMessage" type="text" placeholder="Ask your coach anything…" />
+              <button id="coachSendBtn" class="btn btn-primary">Send</button>
+              <button id="coachHistoryBtn" class="btn btn-ghost">Load History</button>
+            </div>
+
+            <div id="coachOut" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="tab-about">
+        <div class="panel card-inner">
+          <h2>About Trackzy</h2>
+          <p>Trackzy is a fitness tracker prototype for assessment.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Trackzy • Fitness app</div>
+      <div class="muted">Frontend: localhost:3000 • Backend: localhost:5000</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ONLY load app.js once, after HTML exists -->
+  <script src="app.js"></script>
+</body>
+</html>
